@@ -21,6 +21,7 @@
 :Flog_-no-graph	flog.txt	/*:Flog_-no-graph*
 :Flog_-no-merges	flog.txt	/*:Flog_-no-merges*
 :Flog_-no-patch	flog.txt	/*:Flog_-no-patch*
+:Flog_-no-perl-regexp	flog.txt	/*:Flog_-no-perl-regexp*
 :Flog_-no-reflog	flog.txt	/*:Flog_-no-reflog*
 :Flog_-no-related	flog.txt	/*:Flog_-no-related*
 :Flog_-no-reverse	flog.txt	/*:Flog_-no-reverse*
@@ -30,6 +31,7 @@
 :Flog_-patch-grep	flog.txt	/*:Flog_-patch-grep*
 :Flog_-patch-search	flog.txt	/*:Flog_-patch-search*
 :Flog_-path	flog.txt	/*:Flog_-path*
+:Flog_-perl-regexp	flog.txt	/*:Flog_-perl-regexp*
 :Flog_-raw-args	flog.txt	/*:Flog_-raw-args*
 :Flog_-reflog	flog.txt	/*:Flog_-reflog*
 :Flog_-related	flog.txt	/*:Flog_-related*
