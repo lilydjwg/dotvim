@@ -263,6 +263,7 @@ OmniCpp_ShowAccess	omnicppcomplete.txt	/*OmniCpp_ShowAccess*
 OmniCpp_ShowPrototypeInAbbr	omnicppcomplete.txt	/*OmniCpp_ShowPrototypeInAbbr*
 OmniCpp_ShowScopeInAbbr	omnicppcomplete.txt	/*OmniCpp_ShowScopeInAbbr*
 SameSyntaxMotion-configuration	SameSyntaxMotion.txt	/*SameSyntaxMotion-configuration*
+SameSyntaxMotion-contribute	SameSyntaxMotion.txt	/*SameSyntaxMotion-contribute*
 SameSyntaxMotion-dependencies	SameSyntaxMotion.txt	/*SameSyntaxMotion-dependencies*
 SameSyntaxMotion-description	SameSyntaxMotion.txt	/*SameSyntaxMotion-description*
 SameSyntaxMotion-history	SameSyntaxMotion.txt	/*SameSyntaxMotion-history*

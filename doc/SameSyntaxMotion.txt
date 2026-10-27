@@ -18,11 +18,18 @@ Vim offers many different powerful motions to position the cursor, but none
 leverages the syntactic analysis of the built-in syntax highlighting.
 
 This plugin provides mappings to jump to the borders and next [count]
-occurrences of text highlighted in the same way as under the cursor. So when
+occurrences of text parsed as the same syntax as under the cursor. So when
 you're in a large block of comments, a quick |[y| will take you to the
 beginning of the comment. The |ay| and |iy| text objects will select the
-surrounding text that belongs to the same syntax group, or is highlighted the
-same way.
+surrounding text that belongs to the same syntax.
+
+SEE ALSO								     *
+
+- The |SameHighlightMotion.vim| plugin (vimscript #0000) provides almost
+  identical mappings but looks solely at the highlighting group. So any
+  contained sub-syntaxes in a different color will make it stop, but it will
+  include adjacent different syntaxes as long as they use the same
+  highlighting group.
 
 RELATED WORKS								     *
 
@@ -30,23 +37,22 @@ RELATED WORKS								     *
   similar motions for normal and visual mode, but no operator-pending and text
   objects. It does not skip over contained sub-syntax items and uses same
   color as the distinguishing property.
+- textobj-syntax (vimscript #2716) provides similar ay and iy text objects,
+  but doesn't support a [count] to select multiple.
 
 ==============================================================================
 USAGE						      *SameSyntaxMotion-usage*
 
-"Same syntax" in the context of the mappings and text objects means:
-1. The same highlight group is used to highlight the text. Transparent syntax
-   groups are ignored, highlight links are followed. Depending on the
-   colorscheme, this usually means if it has the same color and attributes,
-   it's the same, though (especially in low-color terminals) multiple
-   highlight groups may have the same visual appearance, but are _not_
-   identical.
-2. The same syntax group as under the cursor. When this group contains other
-   syntax groups (possibly with different highlighting), these are included.
-   So when you have escape sequences in a string ("foo\<CR>bar"), quoted words
-   in a comment (# a "foo" piece), or keywords in a docstring (@author Ernie),
-   the entire text is treated as one syntax area, even though there are
-   different-colored pieces inside.
+"Same syntax" in the context of the mappings and text objects means all of the
+following:
+1. The same syntax ID is used to highlight the text. Transparent syntax groups
+   are ignored.
+2. The stack of syntax items includes the one found under the cursor. When a
+   syntax contains other syntaxes (possibly with different highlighting),
+   these are included. So when you have escape sequences in a string
+   ("foo\<CR>bar"), quoted words in a comment (# a "foo" piece), or keywords
+   in a docstring (@author Ernie), the entire text is treated as one syntax
+   area, even though there are different-colored pieces inside.
 3. Unhighlighted whitespace between the same syntax items is skipped. So when
    there are multiple keywords in a row (FOO BAR BAZ), they are treated as one
    area, even though the whitespace between them is not covered by the syntax.
@@ -70,10 +76,16 @@ iy			"inner syntax" text object, select [count] same syntax
 ==============================================================================
 INSTALLATION				       *SameSyntaxMotion-installation*
 
-This script is packaged as a |vimball|. If you have the "gunzip" decompressor
-in your PATH, simply edit the *.vmb.gz package in Vim; otherwise, decompress
-the archive first, e.g. using WinZip. Inside Vim, install by sourcing the
-vimball or via the |:UseVimball| command. >
+The code is hosted in a Git repo at
+    https://github.com/inkarkat/vim-SameSyntaxMotion
+You can use your favorite plugin manager, or "git clone" into a directory used
+for Vim |packages|. Releases are on the "stable" branch, the latest unstable
+development snapshot on "master".
+
+This script is also packaged as a |vimball|. If you have the "gunzip"
+decompressor in your PATH, simply edit the *.vmb.gz package in Vim; otherwise,
+decompress the archive first, e.g. using WinZip. Inside Vim, install by
+sourcing the vimball or via the |:UseVimball| command. >
     vim SameSyntaxMotion*.vmb.gz
     :so %
 To uninstall, use the |:RmVimball| command.
@@ -81,7 +93,9 @@ To uninstall, use the |:RmVimball| command.
 DEPENDENCIES				       *SameSyntaxMotion-dependencies*
 
 - Requires Vim 7.0 or higher.
-- Requires the CountJump plugin (vimscript #3130), version 1.80 or higher.
+- Requires the |ingo-library.vim| plugin (vimscript #4433), version 1.044 or
+  higher.
+- Requires the CountJump plugin (vimscript #3130), version 1.90 or higher.
 
 ==============================================================================
 CONFIGURATION				      *SameSyntaxMotion-configuration*
@@ -112,8 +126,25 @@ TODO						       *SameSyntaxMotion-todo*
 
 IDEAS						      *SameSyntaxMotion-ideas*
 
+CONTRIBUTING					 *SameSyntaxMotion-contribute*
+
+Report any bugs, send patches, or suggest features via the issue tracker at
+https://github.com/inkarkat/vim-SameSyntaxMotion/issues or email (address
+below).
+
 ==============================================================================
 HISTORY						    *SameSyntaxMotion-history*
+
+1.10	12-Nov-2024
+- CHG: Highlight group / same color is not considered any longer; only the
+  syntax ID itself counts. There's now the SameHighlightMotion.vim plugin for
+  moving along pure highlighting, so let's sharpen the focus of this one. In
+  practice, this change likely makes no difference in most cases, as syntax
+  definitions and colors usually are defined in parallel.
+
+1.01	04-Nov-2018
+- CountJump 1.9 renames g:CountJump_Context to g:CountJump_TextObjectContext.
+  *** You need to update to CountJump.vim (vimscript #3130) version 1.90! ***
 
 1.00	03-Dec-2012
 First published version.
@@ -122,8 +153,8 @@ First published version.
 Started development.
 
 ==============================================================================
-Copyright: (C) 2012 Ingo Karkat
-The VIM LICENSE applies to this script; see |copyright|.
+Copyright: (C) 2012-2024 Ingo Karkat
+The VIM LICENSE applies to this plugin; see |copyright|.
 
 Maintainer:	Ingo Karkat <ingo@karkat.de>
 ==============================================================================
